@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harish K | Supply Chain and Planning</title>
+<meta name="claude:search" content="A one-page personal portfolio website for supply chain job applications. Visitors can browse experience, project cards, skills, education and contact links, and switch between light and dark themes. Clean teal and amber design.">
+<style>
+/* COLOURS: change them here */
+:root{color-scheme:light;--bg:#faf8f4;--card:#fff;--ink:#1d2224;--soft:#545f63;--line:#e2ddd3;--accent:#0f6b6e;--on:#fff;--amber:#f2a93b}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#17191b;--card:#202326;--ink:#eceeee;--soft:#a9b3b6;--line:#33383c;--accent:#5cc4c0;--on:#082625}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:auto;padding:0 22px}
+a{color:var(--accent)}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:14px 0;font-size:.95rem}
+nav a{color:var(--soft);text-decoration:none}
+nav a:first-child{margin-right:auto;color:var(--ink);font-weight:800}
+button{font:inherit;cursor:pointer;background:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:3px 14px}
+header{display:grid;grid-template-columns:1.6fr 1fr;gap:32px;align-items:center;padding:80px 0}
+h1{font-size:clamp(2.8rem,8vw,5.5rem);line-height:1;letter-spacing:-.04em;font-weight:800}
+.role{font-size:1.5rem;font-weight:700;color:var(--accent);margin:14px 0}
+header p{color:var(--soft);margin-bottom:24px;max-width:48ch}
+.photo{width:100%;max-width:300px;aspect-ratio:1;justify-self:center;border-radius:50%;object-fit:cover;border:8px solid var(--amber)}
+.mono{display:grid;place-items:center;background:var(--accent);color:var(--on);font-size:5rem;font-weight:800}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--on);border:2px solid var(--accent);padding:10px 20px;border-radius:99px;text-decoration:none;font-weight:600;margin:0 8px 8px 0}
+.btn.alt{background:none;color:var(--accent)}
+svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;margin-bottom:28px}
+h2::after{content:"";display:block;width:56px;height:5px;border-radius:9px;background:var(--amber)}
+.item{margin-bottom:24px}
+.item p,.meta{color:var(--soft)}
+.group{font-weight:700;color:var(--accent);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-bottom:36px}
+.grid .item{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s}
+.grid .item:hover{transform:translateY(-6px);border-color:var(--amber)}
+.art{width:100%;aspect-ratio:16/9;object-fit:cover;display:grid;place-items:center;background:var(--accent);color:var(--on)}
+.art svg{width:64px;height:64px;stroke-width:1.3}
+.body{padding:18px 20px}
+ul{padding-left:18px}
+ul.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}
+.chips li{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 16px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+footer{padding:32px 0 48px;color:var(--soft)}
+.js section{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.js section.in{opacity:1;transform:none}
+@media(max-width:640px){header{grid-template-columns:1fr;padding:40px 0}.photo{order:-1;max-width:180px;justify-self:start}nav{font-size:.85rem;gap:4px 12px}html{scroll-padding-top:120px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js section{opacity:1;transform:none;transition:none}.grid .item,.grid .item:hover{transition:none;transform:none}}
+@media print{.js section{opacity:1;transform:none}nav{position:static}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* EDIT HERE. Anything left blank stays hidden. */
+const D = {
+  email:"harishdj004@gmail.com", phone:"+91 89251 34055", linkedin:"", github:"https://github.com/zeusgod10",   // full https:// links for LinkedIn and GitHub
+  resume:"",                                    // e.g. "Harish_K_Resume.pdf" (keep in same folder)
+  photo:"",                                     // e.g. "photo.jpg"
+  job1Start:"Dec 2026",                                 // e.g. "Nov 2026"
+  job1Work:[],                                  // e.g. ["Point one","Point two"]
+  job2Work:["Designed training syllabi and technical documentation for GenAI and data engineering programs.","Built the hands-on projects that students complete."],
+  skills:["Python","Excel and Power Query","Generative AI basics","MCP and LangChain basics","MATLAB Simulink","MS Office","Automation and control systems","Robotics","Sensor and actuator integration","PWM control","Mechanical design basics"], cgpa:"7.1", certifications:["Industrial Robotics (MIT)","MATLAB Simulink Onramp","Python Fundamentals","Generative AI Fundamentals","Generative AI Mastermind (Outskill)"], achievements:[]
+};
+/* Projects: fill in did, tools and result, and optionally a link */
+const work = [
+ {icon:"report",img:"",t:"SAP stock and GRN report automation",p:"Automating stock and goods receipt (GRN) reports from SAP."},
+ {icon:"mail",img:"",t:"Supplier email tracker",p:"A tool to keep track of supplier emails."},
+ {icon:"boxes",img:"",t:"Stock consolidation",p:"Bringing stock data together in one place."},
+ {icon:"calendar",img:"",t:"Supplier planning tool",p:"A tool to support supplier planning."}
+];
+const college = [
+ {icon:"chair",img:"",t:"Voice-activated wheelchair",p:"Designed a speech recognition motor control system to operate a wheelchair hands-free, linking voice input to real-time motor movement."},
+ {icon:"robot",img:"",t:"Transmission line monitoring robot",p:"Built an autonomous robot that uses a camera and sensors to detect faults during transmission line inspection."},
+ {icon:"sprout",img:"",t:"Automatic vegetable transplanter",p:"Developed a sequenced automation control system for vegetable transplanting, covering timing logic, actuator control and mechanical sequencing."}
+];
+
+const P={report:"M6 3h9l3 3v15H6zM9 17v-4M12 17V9M15 17v-6",mail:"M3 6h18v12H3zM3 7l9 7 9-7",boxes:"M4 13h7v7H4zM13 13h7v7h-7zM8.5 4h7v7h-7z",calendar:"M4 5h16v15H4zM4 10h16M8 3v4M16 3v4M8 14h3M13 17h3",chair:"M9 4v9h7l3 6M9 9h5M7 11a5 5 0 1 0 7 7",robot:"M5 8h14v11H5zM12 8V4M9 13h.01M15 13h.01M9 16h6",sprout:"M12 21v-9M12 12C12 7 8 5 4 6c0 5 4 7 8 6M12 10c0-4 3-6 8-5 0 4-3 6-8 5",phone:"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2",code:"M8 7l-5 5 5 5M16 7l5 5-5 5",link:"M9 15l6-6M8 11l-3 3a3.5 3.5 0 0 0 5 5l3-3M16 13l3-3a3.5 3.5 0 0 0-5-5l-3 3",check:"M5 12l5 5 9-10"};
+const ico = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const list = a => a.length ? `<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : "";
+const link = (url,label,cls="") => url ? `<a class="${cls}" href="${esc(url)}">${label}</a> ` : "";
+const card = x => `<div class="item">${x.img?`<img class="art" src="${esc(x.img)}" alt="${esc(x.t)}">`:`<div class="art">${ico(x.icon)}</div>`}<div class="body"><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p>${
+  [["What I did",x.did],["Tools",x.tools],["Result",x.result]].filter(r=>r[1]).map(r=>`<p><b>${r[0]}:</b> ${esc(r[1])}</p>`).join("")
+}${link(x.link,"View project")}</div></div>`;
+const sec = (id,title,body) => body ? `<section id="${id}"><h2>${title}</h2><div>${body}</div></section>` : "";
+
+const contact = [
+  link(D.email && "mailto:"+D.email,ico("mail")+"Email me","btn"),
+  link(D.phone && "tel:"+D.phone.replace(/\s/g,""),ico("phone")+esc(D.phone),"btn alt"),
+  link(D.linkedin,ico("link")+"LinkedIn","btn alt"),
+  link(D.github,ico("code")+"GitHub","btn alt")
+].join("").trim();
+const skills = D.skills.length ? `<ul class="chips">${D.skills.map(x=>`<li>${ico("check")}${esc(x)}</li>`).join("")}</ul>` : "";
+const nav = ["About","Experience","Projects",...(skills?["Skills"]:[]),"Education",...(contact?["Contact"]:[])];
+
+document.getElementById("app").innerHTML = `
+<nav><a href="#">Harish K</a>${nav.map(n=>`<a href="#${n.toLowerCase()}">${n}</a>`).join("")}<button id="theme" type="button">Theme</button></nav>
+<header><div>
+  <h1>Harish K</h1>
+  <div class="role">Supply Chain Analyst / Supply Planning</div>
+  <p>Mechatronics engineer working in material planning in Chennai, looking for my next step in supply chain.</p>
+  <a class="btn" href="#projects">See my projects</a>${link(D.resume,"Download resume","btn alt")}
+</div>${D.photo?`<img class="photo" src="${esc(D.photo)}" alt="Harish K">`:`<div class="photo mono" aria-hidden="true">HK</div>`}</header>
+<main>
+${sec("about","About",`<p>I have a BE in Mechatronics and work as a Material Planning Engineer. I want to grow as a supply chain and supply planning specialist.</p>`)}
+${sec("experience","Experience",`
+  <div class="item"><h3>Material Planning Engineer</h3><p class="meta">Hanon Systems${D.job1Start?`, ${esc(D.job1Start)} to present`:""}</p>${list(D.job1Work)}</div>
+  <div class="item"><h3>Freelance GenAI and content</h3><p class="meta">Intellea Technologies, Sep to Nov 2026</p>${list(D.job2Work)}</div>`)}
+${sec("projects","Projects",`
+  <p class="group">Automation and planning</p><div class="grid">${work.map(card).join("")}</div>
+  <p class="group">Engineering</p><div class="grid">${college.map(card).join("")}</div>`)}
+${sec("skills","Skills",skills)}
+${sec("education","Education",`<h3>BE Mechatronics</h3><p class="meta">KCG College of Technology, 2026${D.cgpa?`, CGPA ${esc(D.cgpa)}`:""}</p><h3>HSC (Class XII), 80%</h3><p class="meta">Shree Niketan Patasala, West Tambaram, 2022</p><h3>SSLC (Class X), 82%</h3><p class="meta">Velammal Vidhyashram, Padappai, 2020</p><p class="meta">Languages: English, Tamil</p>`)}
+${sec("certifications","Certifications",list(D.certifications))}
+${sec("achievements","Achievements",list(D.achievements))}
+${sec("contact","Contact",contact)}
+</main>
+<footer>Harish K, Chennai</footer>`;
+if("IntersectionObserver" in window){
+  document.documentElement.classList.add("js");
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:0});
+  document.querySelectorAll("section").forEach(x=>io.observe(x));
+}
+const root=document.documentElement;
+if(matchMedia("(prefers-color-scheme: dark)").matches) root.dataset.theme="dark";
+document.getElementById("theme").onclick=()=>root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";
+</script>
+</body>
+</html>
