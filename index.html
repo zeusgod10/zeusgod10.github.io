@@ -6,11 +6,11 @@
 <title>Harish K | Supply Chain and Supply Planning</title>
 <meta name="description" content="Harish K, Chennai. Material Planning Engineer seeking Supply Chain Analyst and Supply Planning roles.">
 <style>
-:root{color-scheme:light;--bg:#faf8f4;--card:#fff;--ink:#1d2224;--soft:#545f63;--line:#e2ddd3;--teal:#0f6b6e;--on:#fff;--amber:#f2a93b;--glow:#0f6b6e22}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#15181a;--card:#1f2326;--ink:#eceeee;--soft:#a9b3b6;--line:#33393d;--teal:#5cc4c0;--on:#082625;--glow:#5cc4c022}
+:root{color-scheme:light;--bg:#fff4e6;--card:#fffaf3;--ink:#3b1f2b;--soft:#6e4a52;--line:#efd0b3;--teal:#a8391f;--on:#fff;--amber:#f29a2e;--glow:#ffb34755}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1f1220;--card:#2e1b2c;--ink:#ffeede;--soft:#dab5ae;--line:#503045;--teal:#ffab5c;--on:#2a1220;--amber:#ffc14d;--glow:#ff7a4533}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{background:radial-gradient(circle at 90% 0,var(--glow),transparent 45%),radial-gradient(circle at 0 40%,#f2a93b18,transparent 35%),var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
+body{background:linear-gradient(180deg,var(--glow),transparent 900px),radial-gradient(circle at 0 55%,#e4587222,transparent 40%),var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
 .wrap{max-width:1060px;margin:auto;padding:0 22px}
 a{color:var(--teal)}
 #bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--amber);z-index:5}
@@ -58,6 +58,19 @@ footer{padding:36px 0 80px;color:var(--soft)}
 @keyframes rise{from{transform:translateY(22px)}}
 @media(max-width:700px){header{grid-template-columns:1fr;padding:40px 0}nav .wrap{font-size:.82rem;gap:2px 12px}nav b{width:100%}html{scroll-padding-top:120px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif}
+header{position:relative;overflow:hidden;margin-top:22px;padding:64px 40px;border-radius:32px;background:linear-gradient(165deg,#ffd27a,#ff9a62 45%,#e8637a 75%,#7a3b6e);color:#2b0f1c}
+header::after{content:"";position:absolute;right:8%;bottom:-130px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#fff6c9,#ffd45e 55%,#ffd45e00 72%);animation:sun 6s ease-in-out infinite alternate}
+@keyframes sun{to{transform:translateY(-24px)}}
+header>*{position:relative;z-index:1}
+header .role,header p{color:#2b0f1c}
+header .btn{border-color:#3b1026;color:#2b0f1c;background:#fff6e8}
+header .btn.main{background:#3b1026;color:#fff}
+.flow path{stroke:#3b1026}.flow rect{fill:#fff6e8;stroke:#3b1026}.flow text{fill:#2b0f1c}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:22px 0 44px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center;color:var(--soft)}
+.facts b{display:block;font:700 2rem Georgia,serif;color:var(--teal)}
+@media(max-width:700px){header{padding:36px 22px}}
 </style>
 </head>
 <body>
@@ -68,7 +81,7 @@ footer{padding:36px 0 80px;color:var(--soft)}
  <div>
   <h1>Harish K</h1>
   <div class="role">Supply Chain Analyst / Supply Planning</div>
-  <p>Mechatronics engineer working in material planning in Chennai.</p>
+  <p>I am a Mechatronics engineer from Chennai, working in material planning. I enjoy joining planning work with automation and clear data.</p>
   <div class="actions"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="#contact">Contact me</a></div>
  </div>
  <svg class="flow" viewBox="0 0 360 260" role="img" aria-label="Supply flow from supplier to plant to customer">
@@ -78,8 +91,10 @@ footer{padding:36px 0 80px;color:var(--soft)}
   <rect x="230" y="194" width="120" height="52" rx="14"/><text x="290" y="226">Customer</text>
  </svg>
 </header>
+<div class="facts"><div><b>7</b>projects</div><div><b>5</b>certifications</div><div><b>7.1</b>CGPA</div><div><b>2</b>languages</div></div>
 <main>
-<section id="about"><h2>About</h2><p>I have a BE in Mechatronics and work as a Material Planning Engineer. I want to grow as a supply chain and supply planning specialist.</p></section>
+<section id="about"><h2>About</h2><p>My background is in Mechatronics, where I built projects that combine sensors, motors and control logic. Today I work as a Material Planning Engineer at Hanon Systems. My goal is to become a highly skilled supply chain and supply planning specialist.</p>
+<div class="grid" style="margin-top:24px"><div class="card"><h3>Planning</h3><p>Daily work in material planning and logistics.</p></div><div class="card"><h3>Automation</h3><p>Tools for reports, emails, stock data and supplier planning.</p></div><div class="card"><h3>Engineering</h3><p>Hands-on robotics and control projects.</p></div></div></section>
 <section id="experience"><h2>Experience</h2><div class="time">
  <div><h3>Material Planning Engineer</h3><p class="meta">Hanon Systems, Dec 2026 to present</p></div>
  <div><h3>Freelance GenAI and content</h3><p class="meta">Intellea Technologies, Sep to Nov 2026</p><ul><li>Designed training syllabi and technical documentation for GenAI and data engineering programs.</li><li>Built the hands-on projects that students complete.</li></ul></div>
@@ -87,10 +102,10 @@ footer{padding:36px 0 80px;color:var(--soft)}
 <section id="projects"><h2>Projects</h2>
  <div class="filters"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="auto" aria-pressed="false">Automation</button><button type="button" data-f="eng" aria-pressed="false">Engineering</button></div>
  <div class="grid">
-  <details data-c="auto"><summary><small>Automation</small>SAP stock and GRN report automation</summary><p>Automating stock and goods receipt (GRN) reports from SAP.</p></details>
+  <details data-c="auto"><summary><small>Automation</small>SAP stock and GRN report automation</summary><p>Automating the daily SAP stock and goods receipt (GRN) reports, so routine reporting needs less manual work.</p></details>
   <details data-c="auto"><summary><small>Automation</small>Supplier email tracker</summary><p>A tool to keep track of supplier emails.</p></details>
-  <details data-c="auto"><summary><small>Automation</small>Stock consolidation</summary><p>Bringing stock data together in one place.</p></details>
-  <details data-c="auto"><summary><small>Automation</small>Supplier planning tool</summary><p>A tool to support supplier planning.</p></details>
+  <details data-c="auto"><summary><small>Automation</small>Stock consolidation</summary><p>Combining supplier-wise stock files into one master sheet for regular inventory management.</p></details>
+  <details data-c="auto"><summary><small>Automation</small>Supplier planning tool</summary><p>A tool that drafts a part-wise, date-wise supplier plan, which is then reviewed before use.</p></details>
   <details data-c="eng"><summary><small>Engineering</small>Voice-activated wheelchair</summary><p>Designed a speech recognition motor control system to operate a wheelchair hands-free, linking voice input to real-time motor movement.</p></details>
   <details data-c="eng"><summary><small>Engineering</small>Transmission line monitoring robot</summary><p>Built an autonomous robot that uses a camera and sensors to detect faults during transmission line inspection.</p></details>
   <details data-c="eng"><summary><small>Engineering</small>Automatic vegetable transplanter</summary><p>Developed a sequenced automation control system for vegetable transplanting, covering timing logic, actuator control and mechanical sequencing.</p></details>
